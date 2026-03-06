@@ -38,7 +38,17 @@ def home():
             "http://localhost:11434/api/generate",
             json={
                 "model": "phi",
-                "prompt": f"Simplify this document:\n{text}",
+                "prompt" : f"""
+You are a document simplification assistant.
+
+Take the following document and rewrite it in simple English.
+Do not summarize. Do not remove important information.
+Explain each rule clearly using easy words.
+Rewrite the following document in very simple English.
+
+Document:
+{text}
+""",
                 "stream": False
             }
         )
